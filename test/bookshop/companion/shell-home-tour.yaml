@@ -1,0 +1,46 @@
+schemaVersion: 1
+id: shell-home-tour
+type: TOUR
+title: Start with Books
+locale: en-US
+revision: 2
+context:
+  appUrl: Shell-home
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: shell-welcome
+    kind: tourStep
+    title: Welcome
+    bubbleAnimation: fade
+    contentHtml: >-
+      <h2>Launchpad to Books</h2>
+      <p>This tour starts on the <b>Fiori launchpad</b> and continues inside the
+      Books app after you open it.</p>
+      <ul><li>Step 1 — overview on the shell.</li><li>Step 2 — open the Books
+      tile.</li><li>Step 3 — search in the catalog.</li></ul>
+    centered: true
+  - id: shell-open-books
+    kind: tourStep
+    title: Open Books
+    contentHtml: >-
+      <h3>Open the Books app</h3>
+      <p>Click the <span class="uicontrol">Books</span> tile on the launchpad.
+      The tour resumes automatically on the catalog screen.</p>
+      <div class="note_box"><h2>Note</h2><p>Multi-screen tours use a
+      <span class="uicontrol">screen</span> change in the YAML so Help4 knows
+      when to switch context.</p></div>
+    centered: true
+  - id: books-search
+    kind: tourStep
+    title: Search
+    contentHtml: >-
+      <h3>Search the catalog</h3>
+      <p>After opening Books, use <span class="uicontrol">Search</span> to find
+      titles quickly. Combine with the filter bar and <span class="uicontrol">Go</span>
+      for precise results.</p>
+    screen: Books-display
+    target:
+      helpId: books-search
+      fe:
+        kind: search

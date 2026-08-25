@@ -1,0 +1,25 @@
+schemaVersion: 1
+id: sample-whatsnew
+type: TOUR
+title: What's new
+locale: en-US
+revision: 1
+whatsnew: true
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: wn-welcome
+    kind: tourStep
+    title: What's new
+    contentHtml: "<p>New features in this release.</p>"
+    centered: true
+  - id: wn-search
+    kind: tourStep
+    title: Search
+    contentHtml: "<p>Try the improved search.</p>"
+    target:
+      helpId: books-search
+      fe:
+        kind: search

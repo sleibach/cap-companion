@@ -1,0 +1,44 @@
+schemaVersion: 1
+id: sample-help-chrome
+type: HELP
+title: Chrome fields
+locale: en-US
+revision: 1
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: compact-doc
+    kind: document
+    title: Compact overview
+    contentHtml: "<p>No title bar.</p>"
+    showTitleBar: false
+    tileIcon: whatsthisapp
+  - id: aligned-hs
+    kind: hotspot
+    title: Aligned filter
+    contentHtml: "<p>Aligns with control text.</p>"
+    alignWithText: true
+    bubbleAnimation: pulse
+    bubbleOffset:
+      left: 4
+      top: -2
+    target:
+      helpId: books-filter-title
+      fe:
+        kind: filterField
+        property: title
+  - id: panel-link
+    kind: link
+    title: Panel button link
+    contentUrl: "https://cap.cloud.sap/docs/"
+    lightbox: false
+    showAsButton: true
+    tileIcon: external
+  - id: splash-video
+    kind: video
+    title: Splash walkthrough
+    contentUrl: "/demo.html"
+    splash: true
+    splashOption: once

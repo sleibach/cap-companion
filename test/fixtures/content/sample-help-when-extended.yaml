@@ -1,0 +1,34 @@
+schemaVersion: 1
+id: sample-help-when-extended
+type: HELP
+title: Extended conditions
+locale: en-US
+revision: 1
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: url-doc
+    kind: document
+    title: List report only
+    contentHtml: "<p>Visible when URL contains App-display.</p>"
+    when:
+      urlContains: App-display
+  - id: element-hs
+    kind: hotspot
+    title: Go visible
+    contentHtml: "<p>Visible when Go button exists.</p>"
+    target:
+      helpId: books-go
+      fe:
+        kind: go
+    when:
+      elementVisible: "*[data-help-id='books-go']"
+  - id: dated-doc
+    kind: document
+    title: Date window
+    contentHtml: "<p>Visible between 2020 and 2030.</p>"
+    when:
+      after: "2020-01-01"
+      before: "2030-12-31"

@@ -1,0 +1,15 @@
+schemaVersion: 1
+id: shell-home-help
+type: HELP
+title: Launchpad help
+locale: en-US
+revision: 1
+context:
+  appUrl: Shell-home
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: welcome
+    kind: document
+    title: Welcome
+    contentHtml: "<p>Open an app tile to see screen-specific help topics.</p>"

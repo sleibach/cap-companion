@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: sample-tour-autoskip
+type: TOUR
+title: Auto-skip tour
+locale: en-US
+revision: 1
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: skip-step
+    kind: tourStep
+    title: Skippable column
+    contentHtml: "<p>Skips when column is missing.</p>"
+    target:
+      helpId: books-col-title
+      fe:
+        kind: column
+        property: title
+        autoSkip: true

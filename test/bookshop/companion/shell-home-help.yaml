@@ -1,0 +1,45 @@
+schemaVersion: 1
+id: shell-home-help
+type: HELP
+title: Launchpad help
+locale: en-US
+revision: 2
+context:
+  appUrl: Shell-home
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: welcome
+    kind: document
+    title: Welcome
+    summary: Start with an app tile
+    contentHtml: >-
+      <h2>Bookshop help</h2><p>Open an app tile to see screen-specific help
+      topics, hotspots, videos, and guided tours.</p>
+  - id: about-harness
+    kind: document
+    title: About this harness
+    summary: A CAP and Fiori Elements example
+    contentHtml: >-
+      <p>This read-only Bookshop app demonstrates YAML-authored SAP Companion
+      playback in a CAP application.</p>
+  - id: open-books
+    kind: document
+    title: Explore Books
+    summary: Search, inspect, and tour the catalog
+    contentHtml: >-
+      <ol><li>Open the Books app tile.</li><li>Filter the catalog.</li><li>Open
+      a row to view its details and launch the guided tour.</li></ol>
+  - id: release-notes
+    kind: document
+    title: Sample highlights
+    summary: Landing tiles, hotspots, videos, and tours
+    contentHtml: >-
+      <ul><li>Landing documents explain a screen without an in-app anchor.</li>
+      <li>Hotspots describe list and object-page controls.</li><li>A guided tour
+      follows a book from the list to its details.</li></ul>
+  - id: walkthrough
+    kind: video
+    title: Books walkthrough
+    summary: See the catalog flow
+    contentUrl: "/$companion/media/walkthrough.html"

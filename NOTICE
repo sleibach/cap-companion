@@ -1,0 +1,19 @@
+cap-companion
+Copyright 2026 Soeren Leibach
+
+This product is an unofficial open-source integration for SAP Companion (Help4)
+playback in SAP CAP applications. It is not affiliated with, endorsed by, or
+supported by SAP SE.
+
+SAP Companion runtime (`sap.dfa.help`) is proprietary SAP software. You must
+obtain and license it separately from SAP. This package does not distribute
+SAP binaries and does not download them automatically.
+
+The Bookshop stub icon font is generated with MIT-licensed opentype.js and
+ttf2woff. @sap/cds is a peer dependency and must be licensed separately.
+
+The playback protocol implemented here is derived from observed Help4 client
+behavior and is not a published SAP API. Compatibility is best-effort.
+
+Trademarks "SAP", "SAP Companion", "Enable Now", and related names are
+property of SAP SE.

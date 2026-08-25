@@ -1,0 +1,15 @@
+schemaVersion: 1
+id: sample-help-de
+type: HELP
+title: Beispiel Hilfe
+locale: de-DE
+revision: 1
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: doc-de
+    kind: document
+    title: Dokument
+    contentHtml: "<p>Hallo</p>"

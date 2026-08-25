@@ -1,0 +1,36 @@
+schemaVersion: 1
+id: sample-help
+type: HELP
+title: Sample
+locale: en-US
+revision: 2
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: doc
+    kind: document
+    title: Doc
+    contentHtml: "<p>Hello</p>"
+  - id: hs
+    kind: hotspot
+    title: Search
+    contentHtml: "<p>Search help</p>"
+    target:
+      helpId: books-search
+      fe:
+        kind: search
+    bubbleType: tip
+    bubbleSize: s
+  - id: vid
+    kind: video
+    title: Walkthrough
+    contentUrl: "/demo.html"
+  - id: ext-link
+    kind: link
+    title: CAP docs
+    summary: External documentation
+    contentUrl: "https://cap.cloud.sap/docs/"
+    lightbox: false
+    tileIcon: external

@@ -1,0 +1,27 @@
+schemaVersion: 1
+id: books-list-help
+type: HELP
+title: Books help
+locale: en-US
+revision: 1
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: overview
+    kind: document
+    title: About the catalog
+    contentHtml: "<p>Browse and filter the available books.</p>"
+  - id: search
+    kind: hotspot
+    target:
+      helpId: books-search
+      fe:
+        kind: search
+    title: Search
+    contentHtml: "<p>Search by title or author.</p>"
+  - id: video
+    kind: video
+    title: Walkthrough
+    contentUrl: "/$companion/media/walkthrough.html"

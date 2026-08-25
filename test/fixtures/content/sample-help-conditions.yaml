@@ -1,0 +1,39 @@
+schemaVersion: 1
+id: sample-help-conditions
+type: HELP
+title: Conditional help
+locale: en-US
+revision: 1
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: author-note
+    kind: document
+    title: Author note
+    contentHtml: "<p>Visible when demoRole is author.</p>"
+    when:
+      api:
+        demoRole: author
+  - id: callout-hs
+    kind: hotspot
+    title: Callout
+    contentHtml: "<p>Shown with panel closed.</p>"
+    callout: true
+    target:
+      helpId: books-col-genre
+      fe:
+        kind: column
+        property: genre
+  - id: instant-hs
+    kind: hotspot
+    title: Instant help
+    contentHtml: "<p>Instant help icon.</p>"
+    instantHelp: true
+    hotspotStyle: ICON
+    hotspotIconType: tip
+    target:
+      helpId: books-go
+      fe:
+        kind: go

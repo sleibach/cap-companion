@@ -1,0 +1,160 @@
+{
+  "name": "cap-companion",
+  "version": "0.1.0",
+  "description": "Playback-only SAP Companion (Help4) workarea for CAP — tours, docs, hotspots, and videos without Enable Now Manager",
+  "main": "cds-plugin.js",
+  "license": "Apache-2.0",
+  "author": "Soeren Leibach",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sleibach/cap-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sleibach/cap-companion/issues"
+  },
+  "homepage": "https://github.com/sleibach/cap-companion#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cds",
+    "cap",
+    "sap",
+    "companion",
+    "help4",
+    "enable-now",
+    "in-app-help",
+    "guided-tour"
+  ],
+  "files": [
+    "cds-plugin.js",
+    "dist",
+    "ui",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "prepare": "tsc",
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "lint": "eslint . && prettier --check \"**/*.{js,json,md,yml,yaml,ts}\"",
+    "lint:ci": "eslint . && prettier --check \"**/*.{js,json,md,yml,yaml,ts}\"",
+    "format": "prettier --write \"**/*.{js,json,md,yml,yaml,ts}\"",
+    "test": "npm run build && jest --runInBand",
+    "test:unit": "npm run build && jest --runInBand test/unit",
+    "test:integration": "npm run build && jest --runInBand test/integration",
+    "test:build": "npm run build && jest --runInBand test/build",
+    "audit": "npm audit --omit=dev"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/test/unit/**/*.test.js",
+      "**/test/integration/**/*.test.js",
+      "**/test/build/**/*.test.js"
+    ],
+    "testTimeout": 30000
+  },
+  "workspaces": [
+    "test/bookshop"
+  ],
+  "peerDependencies": {
+    "@sap/cds": ">=8.0",
+    "express": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sap/cds-dk": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "yaml": "^2.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^0.4.1",
+    "@cap-js/cds-types": "^0.17.0",
+    "@cap-js/sqlite": "^2.2.0",
+    "@eslint/js": "^9.32.0",
+    "@sap/cds": "^9.0.0",
+    "@sap/cds-dk": "^9.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "cds-launchpad-plugin": "2.2.0",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.8",
+    "express": "^4.21.2",
+    "globals": "^16.3.0",
+    "jest": "^30.0.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.39.0"
+  },
+  "cds": {
+    "companion": {
+      "enabled": false,
+      "basePath": "/$companion",
+      "workarea": "default",
+      "contentDir": "companion",
+      "auth": "inherit",
+      "framework": {
+        "strictVersion": false
+      },
+      "html": {
+        "allowUnsafe": false
+      }
+    },
+    "schema": {
+      "cds": {
+        "companion": {
+          "description": "SAP Companion playback plugin configuration",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "basePath": {
+              "type": "string"
+            },
+            "workarea": {
+              "type": "string"
+            },
+            "contentDir": {
+              "type": "string"
+            },
+            "auth": {
+              "enum": [
+                "inherit",
+                "none"
+              ]
+            },
+            "framework": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "strictVersion": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "html": {
+              "type": "object",
+              "properties": {
+                "allowUnsafe": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

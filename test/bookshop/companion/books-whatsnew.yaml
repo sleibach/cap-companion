@@ -1,0 +1,52 @@
+schemaVersion: 1
+id: books-whatsnew
+type: TOUR
+title: What's new in Books
+locale: en-US
+revision: 2
+whatsnew: true
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: wn-welcome
+    kind: tourStep
+    title: What's new
+    contentHtml: >-
+      <h2>What's new</h2>
+      <p>Welcome to the latest Books catalog update. This short tour highlights
+      recent improvements to the list report and object page.</p>
+      <ul><li>Genre column in the list report.</li><li>Description field on the
+      object page.</li></ul>
+    centered: true
+    bubbleType: important
+  - id: wn-genre
+    kind: tourStep
+    title: Genre column
+    contentHtml: >-
+      <h3>Genre in the list</h3>
+      <p>The <span class="uicontrol">Genre</span> column is now visible in the
+      results table so you can scan categories without opening each book.</p>
+      <p>Filter by genre from the filter bar, then click <span class="uicontrol">Go</span>
+      to refresh.</p>
+    target:
+      helpId: books-col-genre
+      fe:
+        kind: column
+        property: genre
+  - id: wn-description
+    kind: tourStep
+    title: Description field
+    contentHtml: >-
+      <h3>Full description</h3>
+      <p>Open any book to read the complete <span class="uicontrol">Description</span>
+      on the object page — ideal for longer summaries that do not fit in the list.</p>
+      <div class="note_box"><h2>Tip</h2><p>Use the main <b>Books tour</b> from
+      Help to walk through every field step by step.</p></div>
+    screen: Books-display
+    target:
+      helpId: books-field-description
+      fe:
+        kind: field
+        property: description

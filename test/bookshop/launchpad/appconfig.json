@@ -1,0 +1,36 @@
+{
+  "modulePaths": {
+    "sap.dfa.help": "/$companion/framework",
+    "cap/companion/ui": "/$companion/ui"
+  },
+  "renderers": {
+    "fiori2": {
+      "componentData": {
+        "config": {
+          "enableHelp": true
+        }
+      }
+    }
+  },
+  "bootstrapPlugins": {
+    "CompanionHelp": {
+      "component": "sap.dfa.help.utils.adapters.fiori",
+      "url": "/$companion/framework/utils/adapters/fiori",
+      "config": {
+        "backend": "WPB",
+        "CMP4": true,
+        "editor": false,
+        "readCatalogue": true,
+        "openImmediately": "true",
+        "multifile": false,
+        "playbackTag": "published",
+        "resourceUrl": "/$companion/framework",
+        "dataUrlWPB": "/$companion/wa/bookshop",
+        "product": "CAP_BOOKSHOP",
+        "version": "1.0"
+      },
+      "sap-ushell-plugin-type": "RendererExtensions",
+      "enabled": true
+    }
+  }
+}

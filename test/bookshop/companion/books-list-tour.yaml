@@ -1,0 +1,196 @@
+schemaVersion: 1
+id: books-list-tour
+type: TOUR
+title: Books tour
+locale: en-US
+revision: 10
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: step-welcome
+    kind: tourStep
+    title: Welcome
+    bubbleType: start
+    bubbleSize: m
+    contentHtml: >-
+      <h2>Books catalog tour</h2>
+      <p>This guided tour walks through the <b>list report</b> and the
+      <b>object page</b> of the sample Books app.</p>
+      <ul><li>Filter and search the catalog.</li><li>Open a book from the
+      results table.</li><li>Review publishing details on the object page.</li>
+      </ul>
+      <div class="note_box"><h2>Tip</h2><p>Use <b>Next</b> to advance. Some
+      steps wait for you to click the highlighted control.</p></div>
+    centered: true
+  - id: step-search
+    kind: tourStep
+    title: Search
+    contentHtml: >-
+      <h3>Quick search</h3>
+      <p>Type in <span class="uicontrol">Search</span> to find books by
+      <b>title</b> or <b>author</b>. Results update when you apply the filter
+      bar.</p>
+    target:
+      helpId: books-search
+      fe:
+        kind: search
+  - id: step-filter-title
+    kind: tourStep
+    title: Title filter
+    contentHtml: >-
+      <h3>Filter by title</h3>
+      <p>Enter part of a book title in the <span class="uicontrol">Title</span>
+      field to narrow the list.</p>
+      <p><em>Combine</em> this with other filters for more precise results.</p>
+    target:
+      helpId: books-filter-title
+      fe:
+        kind: filterField
+        property: title
+  - id: step-filter-author
+    kind: tourStep
+    title: Author filter
+    contentHtml: >-
+      <h3>Filter by author</h3>
+      <p>Use the <span class="uicontrol">Author</span> filter to show only books
+      written by a specific person.</p>
+    target:
+      helpId: books-filter-author
+      fe:
+        kind: filterField
+        property: author
+  - id: step-go
+    kind: tourStep
+    title: Apply filters
+    contentHtml: >-
+      <h3>Apply your filters</h3>
+      <p>Click <span class="uicontrol">Go</span> to refresh the table with your
+      current filter bar settings.</p>
+      <div class="note_box"><h2>Note</h2><p>The table does not update until you
+      press <span class="uicontrol">Go</span>.</p></div>
+    target:
+      helpId: books-go
+      fe:
+        kind: go
+  - id: step-table
+    kind: tourStep
+    title: Results
+    contentHtml: >-
+      <h3>Results table</h3>
+      <p>The table lists all books that match your search and filters. Each row
+      shows key fields at a glance:</p>
+      <ul><li><b>Title</b> — opens the object page</li><li><b>Genre</b> —
+      subject category</li><li><b>Stock</b> — availability</li></ul>
+    target:
+      helpId: books-table
+      fe:
+        kind: table
+  - id: step-title-column
+    kind: tourStep
+    title: Title column
+    contentHtml: >-
+      <h3>Title column</h3>
+      <p>The <span class="uicontrol">Title</span> column is the main navigation
+      column. Click a title to open the book details.</p>
+      <p><em>This step is skipped automatically if the column is not visible.</em></p>
+    target:
+      helpId: books-col-title
+      fe:
+        kind: column
+        property: title
+        autoSkip: true
+  - id: step-open-book
+    kind: tourStep
+    title: Open a book
+    contentHtml: >-
+      <h3>Open a book</h3>
+      <p>Click this row to navigate to the <b>object page</b>. The tour continues
+      there with publishing and description fields.</p>
+    target:
+      helpId: books-row
+      fe:
+        kind: row
+  - id: step-book-details
+    kind: tourStep
+    title: Book details
+    contentHtml: >-
+      <h2>Object page</h2>
+      <p>You are now viewing the selected book. The header shows the title and
+      author; the sections below list publishing metadata and the full
+      description.</p>
+      <table><tr><th>Section</th><th>Content</th></tr><tr><td>General</td>
+      <td>Title, author, genre, stock</td></tr><tr><td>Details</td><td>Long-form
+      description</td></tr></table>
+    centered: true
+    screen: Books-display
+  - id: step-title
+    kind: tourStep
+    title: Title
+    contentHtml: >-
+      <p>The <span class="uicontrol">Title</span> is the book's primary identifier
+      and appears in the object page header and in list results.</p>
+    target:
+      helpId: books-field-title
+      fe:
+        kind: field
+        property: title
+  - id: step-author
+    kind: tourStep
+    title: Author
+    contentHtml: >-
+      <p><span class="uicontrol">Author</span> shows who wrote the book. Use the
+      author filter on the list report to find more titles by the same writer.</p>
+    target:
+      helpId: books-field-author
+      fe:
+        kind: field
+        property: author
+  - id: step-genre
+    kind: tourStep
+    title: Genre
+    contentHtml: >-
+      <p><span class="uicontrol">Genre</span> groups books by subject — for example
+      fiction, science, or reference.</p>
+    target:
+      helpId: books-field-genre
+      fe:
+        kind: field
+        property: genre
+  - id: step-stock
+    kind: tourStep
+    title: Stock
+    contentHtml: >-
+      <p><span class="uicontrol">Stock</span> indicates how many copies are
+      available. Compare stock levels across rows in the list report.</p>
+    target:
+      helpId: books-field-stock
+      fe:
+        kind: field
+        property: stock
+  - id: step-description
+    kind: tourStep
+    title: Description
+    contentHtml: >-
+      <h3>Description</h3>
+      <p>Read the <span class="uicontrol">Description</span> for a summary of the
+      book's content before deciding to borrow or purchase it.</p>
+    target:
+      helpId: books-field-description
+      fe:
+        kind: field
+        property: description
+  - id: step-finish
+    kind: tourStep
+    title: Tour complete
+    bubbleType: end
+    bubbleSize: m
+    contentHtml: >-
+      <h2>Tour complete</h2>
+      <p>You have explored the Books <b>list report</b> and <b>object page</b>.</p>
+      <ul><li>Reopen <span class="uicontrol">Help</span> anytime for hotspots and
+      documents.</li><li>Try the <b>What's new</b> tour for recent changes.</li>
+      <li>Switch to <span class="uicontrol">Deutsch</span> to see a German help
+      variant.</li></ul>
+    centered: true

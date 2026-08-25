@@ -1,0 +1,27 @@
+{
+  "name": "cap-companion-integration-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "cap-companion": "file:../../",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "*"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": ":memory:"
+        }
+      }
+    },
+    "companion": {
+      "enabled": true,
+      "workarea": "bookshop",
+      "contentDir": "companion"
+    }
+  }
+}

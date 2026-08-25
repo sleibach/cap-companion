@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: books-list-tour
+type: TOUR
+title: Books tour
+locale: en-US
+revision: 1
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: step-welcome
+    kind: tourStep
+    title: Welcome
+    contentHtml: "<p>This tour introduces the Books catalog.</p>"
+    centered: true
+  - id: step-search
+    kind: tourStep
+    title: Search field
+    contentHtml: "<p>Use search to filter books.</p>"
+    target:
+      helpId: books-search
+      fe:
+        kind: search

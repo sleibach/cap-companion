@@ -1,0 +1,274 @@
+schemaVersion: 1
+id: books-list-help
+type: HELP
+title: Books help
+locale: en-US
+revision: 10
+groupPrefix: true
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: overview
+    kind: document
+    group: Getting started
+    title: About the catalog
+    summary: Browse and maintain the book list
+    tileIcon: whatsthisapp
+    showTitleBar: false
+    contentHtml: >-
+      <h2>Explore the catalog</h2>
+      <p>Browse, filter, and open books from this catalog.</p>
+      <ul><li>Find a title or author with the filter bar.</li><li>Review genre
+      and stock in the list.</li><li>Open a book for its full description and
+      publishing details.</li></ul>
+      <table><tr><th>List report</th><th>Object page</th></tr><tr><td>Search,
+      filters, genre, stock</td><td>Publishing details, availability, and
+      description</td></tr></table>
+      <p>See <a href="https://cap.cloud.sap/docs/">SAP Cloud Application
+      Programming Model</a> and <a href="https://help.sap.com/docs/SAP_FIORI_TOOLS">SAP
+      Fiori tools</a>.</p>
+      <div class="note_box"><h2>Note</h2><p>This sample is read-only. Its
+      purpose is to demonstrate in-app help, hotspots, and tours.</p></div>
+  - id: release-notes
+    kind: document
+    group: Getting started
+    title: Release notes
+    summary: Ordinary help document (not the What's New widget)
+    contentHtml: >-
+      <h2>New in this sample</h2><ul><li>Generic links, bubble types, callouts,
+      and conditions.</li><li>Multi-screen tours and a What's New tour.</li>
+      <li>German locale variant and a knowledge check.</li></ul>
+  - id: author-note
+    kind: document
+    group: Getting started
+    title: Author-only note
+    summary: Shown when ?companionRole=author
+    contentHtml: >-
+      <p>This note is visible only when the host app sets the
+      <span class="uicontrol">demoRole</span> API condition to
+      <b>author</b>.</p>
+    when:
+      api:
+        demoRole: author
+  - id: list-report-only
+    kind: document
+    group: Getting started
+    title: List report only
+    summary: Hidden on routes without Books-display in the URL
+    contentHtml: >-
+      <p>This document uses <span class="uicontrol">when.urlContains</span> so it
+      appears on the Books list report intent.</p>
+    when:
+      urlContains: Books-display
+  - id: dated-note
+    kind: document
+    group: Getting started
+    title: Date window note
+    summary: Always visible in the 2020–2030 demo window
+    contentHtml: >-
+      <p>This document uses <span class="uicontrol">when.after</span> and
+      <span class="uicontrol">when.before</span> to prove date conditions compile.</p>
+    when:
+      after: "2020-01-01"
+      before: "2030-12-31"
+  - id: cap-docs
+    kind: link
+    group: Resources
+    title: CAP documentation
+    summary: Opens as a panel button
+    contentUrl: "https://cap.cloud.sap/docs/"
+    lightbox: false
+    showAsButton: true
+    tileIcon: external
+  - id: support-link
+    kind: link
+    group: Resources
+    title: SAP Support
+    summary: External support portal
+    contentUrl: "https://support.sap.com/"
+    lightbox: false
+    tileIcon: support
+  - id: knowledge-check
+    kind: link
+    group: Resources
+    title: Knowledge check
+    summary: Quick quiz in a lightbox
+    contentUrl: "/$companion/media/knowledge-check.html"
+    lightbox: true
+    tileIcon: faq
+    lightboxSizing: client
+    lightboxSize:
+      width: 720
+      height: 480
+  - id: workflow
+    kind: document
+    group: Workflow
+    title: Typical workflow
+    summary: Find, inspect, and review a book
+    contentHtml: >-
+      <h2>From list to details</h2><ol><li>Search or filter the catalog.</li>
+      <li>Review genre and stock in the results.</li><li>Open a row to inspect
+      publishing information and the description.</li></ol>
+  - id: table-doc
+    kind: document
+    group: List report
+    title: Results table help
+    summary: Anchored document on the table
+    contentHtml: >-
+      <p>This <span class="uicontrol">document</span> tile is anchored to the
+      results table — open it from the Help panel while the table is in view.</p>
+    target:
+      helpId: books-table
+      fe:
+        kind: table
+  - id: search
+    kind: hotspot
+    group: List report
+    bubbleType: tip
+    bubbleSize: s
+    bubbleOrientation: N
+    target:
+      helpId: books-search
+      fe:
+        kind: search
+    title: Search
+    contentHtml: "<p>Search across <b>title</b> and <b>author</b>.</p>"
+    when:
+      elementVisible: "*[data-help-id='books-search']"
+  - id: filter-title
+    kind: hotspot
+    group: List report
+    alignWithText: true
+    target:
+      helpId: books-filter-title
+      fe:
+        kind: filterField
+        property: title
+    title: Title filter
+    contentHtml: "<p>Filter the list by book <span class=\"uicontrol\">title</span>.</p>"
+  - id: filter-author
+    kind: hotspot
+    group: List report
+    hotspotStyle: TRIANGLE
+    target:
+      helpId: books-filter-author
+      fe:
+        kind: filterField
+        property: author
+    title: Author filter
+    contentHtml: "<p>Filter the list by <span class=\"uicontrol\">author</span> name.</p>"
+  - id: go
+    kind: hotspot
+    group: List report
+    bubbleType: action
+    target:
+      helpId: books-go
+      fe:
+        kind: go
+    title: Go
+    contentHtml: "<p>Click <span class=\"uicontrol\">Go</span> to apply the filter bar and refresh results.</p>"
+    instantHelp: true
+    hotspotStyle: ICON
+    hotspotIconType: tip
+    hotspotIconPos: R
+  - id: table
+    kind: hotspot
+    group: List report
+    hotspotStyle: NUMBERED
+    target:
+      helpId: books-table
+      fe:
+        kind: table
+    title: Results table
+    contentHtml: "<p>Select a row to open the book details.</p>"
+  - id: col-stock
+    kind: hotspot
+    group: List report
+    bubbleType: important
+    bubbleAnimation: pulse
+    bubbleOffset:
+      left: 6
+      top: 0
+    hotspotStyle: RECTANGLE
+    target:
+      helpId: books-col-stock
+      fe:
+        kind: column
+        property: stock
+    title: Stock column
+    contentHtml: "<p>Available stock for each title.</p>"
+  - id: col-title
+    kind: hotspot
+    group: List report
+    hotspotStyle: UNDERLINE
+    target:
+      helpId: books-col-title
+      fe:
+        kind: column
+        property: title
+    title: Title column
+    contentHtml: "<p>Open a title row to view the full book details.</p>"
+  - id: col-genre
+    kind: hotspot
+    group: List report
+    bubbleType: start
+    callout: true
+    target:
+      helpId: books-col-genre
+      fe:
+        kind: column
+        property: genre
+    title: Genre column
+    contentHtml: "<p>Genre makes it easier to scan the catalog. This callout appears with the Help panel closed.</p>"
+  - id: page-title
+    kind: hotspot
+    group: Object page
+    bubbleType: info
+    bubbleSize: l
+    target:
+      helpId: books-page-title
+      fe:
+        kind: title
+    title: Book page title
+    contentHtml: "<p>The object page header identifies the selected book and author.</p>"
+  - id: field-title
+    kind: hotspot
+    group: Object page
+    target:
+      helpId: books-field-title
+      fe:
+        kind: field
+        property: title
+    title: Book title
+    contentHtml: "<p>The title is the primary identifier of the selected book.</p>"
+  - id: field-genre
+    kind: hotspot
+    group: Object page
+    target:
+      helpId: books-field-genre
+      fe:
+        kind: field
+        property: genre
+    title: Genre
+    contentHtml: "<p>Genre groups books by their primary subject.</p>"
+  - id: field-description
+    kind: hotspot
+    group: Object page
+    bubbleType: note
+    bubbleSize: m
+    target:
+      helpId: books-field-description
+      fe:
+        kind: field
+        property: description
+    title: Description
+    contentHtml: "<p>The description gives readers context before they choose a book.</p>"
+  - id: video
+    kind: video
+    group: Resources
+    title: Walkthrough
+    contentUrl: "/$companion/media/walkthrough.html"
+    splash: true
+    splashOption: once

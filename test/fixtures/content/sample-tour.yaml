@@ -1,0 +1,42 @@
+schemaVersion: 1
+id: sample-tour
+type: TOUR
+title: Sample tour
+locale: en-US
+revision: 2
+context:
+  appUrl: App-display
+  product: DEMO
+  version: "1.0"
+items:
+  - id: welcome
+    kind: tourStep
+    title: Welcome
+    contentHtml: "<p>Hi</p>"
+    centered: true
+  - id: click-go
+    kind: tourStep
+    title: Go
+    contentHtml: "<p>Click Go</p>"
+    target:
+      helpId: books-go
+      fe:
+        kind: go
+  - id: open-row
+    kind: tourStep
+    title: Open row
+    contentHtml: "<p>Click row</p>"
+    target:
+      helpId: books-row
+      fe:
+        kind: row
+  - id: author
+    kind: tourStep
+    title: Author
+    contentHtml: "<p>Author field</p>"
+    screen: Detail-display
+    target:
+      helpId: books-field-author
+      fe:
+        kind: field
+        property: author

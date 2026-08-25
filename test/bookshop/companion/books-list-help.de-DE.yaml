@@ -1,0 +1,27 @@
+schemaVersion: 1
+id: books-list-help-de
+type: HELP
+title: Bücher Hilfe
+locale: de-DE
+revision: 1
+context:
+  appUrl: Books-display
+  product: CAP_BOOKSHOP
+  version: "1.0"
+items:
+  - id: overview-de
+    kind: document
+    title: Über den Katalog
+    summary: Bücherliste durchsuchen
+    contentHtml: >-
+      <h2>Katalog erkunden</h2><p>Durchsuchen und filtern Sie die Bücherliste.
+      Öffnen Sie eine Zeile für die vollständigen Buchdetails.</p>
+  - id: search-de
+    kind: hotspot
+    title: Suche
+    bubbleOrientation: N
+    contentHtml: "<p>Suche nach <b>Titel</b> und <b>Autor</b>.</p>"
+    target:
+      helpId: books-search
+      fe:
+        kind: search
