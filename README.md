@@ -1,8 +1,14 @@
 # cap-companion
 
+[![npm](https://img.shields.io/npm/v/cap-companion.svg)](https://www.npmjs.com/package/cap-companion)
+
 Unofficial open-source CAP plugin that serves a **playback-only** SAP Companion (Help4) workarea for Fiori applications — guided tours, in-app help documents, hotspots, and video/link lightboxes — **without** SAP Enable Now Manager, WalkMe, or editor APIs.
 
+Published as [`cap-companion`](https://www.npmjs.com/package/cap-companion) on npm (`0.1.0`).
+
 > **Not SAP-supported.** You must supply a licensed complete `sap.dfa.help` runtime yourself. This package ships only protocol glue and a Bookshop example.
+
+> **Standalone approuter only.** Help4 loads its runtime and SEN catalogue/context from app-relative routes (`/$companion/framework/**`, `/$companion/pub/<workarea>/.catalogue`, `.context`). Those URLs only reach this plugin when **you** control the HTML5 app’s routing — a **standalone** `@sap/approuter` (`xs-app.json`). **Managed** approuter behind **SAP Build Work Zone** does not expose those routes, so Companion never hits CAP. Local `cds watch` / Bookshop is the same class of setup as standalone.
 
 ## Features
 
@@ -12,7 +18,7 @@ Unofficial open-source CAP plugin that serves a **playback-only** SAP Companion 
 - Optional `cds build` copy task for production packaging
 - Bookshop + local Fiori launchpad harness via [`cds-launchpad-plugin`](https://github.com/sleibach/cds-launchpad-plugin)
 
-**Out of scope (v1):** editor/producer, writes, `/multifile`, SAML Manager, Learning Center, tracking backend, CDS persistence, automatic SAP downloads.
+**Out of scope (v1):** editor/producer, writes, `/multifile`, SAML Manager, Learning Center, tracking backend, CDS persistence, automatic SAP downloads, **managed approuter / SAP Build Work Zone**.
 
 ## Requirements
 
@@ -25,11 +31,13 @@ Unofficial open-source CAP plugin that serves a **playback-only** SAP Companion 
 
 ## Install
 
+From npm ([package page](https://www.npmjs.com/package/cap-companion)):
+
 ```sh
 npm install cap-companion
 ```
 
-Enable in your CAP project `package.json`:
+CAP loads `cds-plugin.js` from `node_modules` automatically. Enable it in your CAP project `package.json`:
 
 ```json
 {
@@ -188,6 +196,8 @@ The HTML page at `companion/media/walkthrough.html` embeds `walkthrough.mp4` fro
 
 ## Fiori launchpad integration
 
+Works with a **standalone** approuter (or local CAP). Map `/$companion/**` in `xs-app.json` to the CAP backend. Managed Work Zone routing cannot do that.
+
 1. Map `sap.dfa.help` to the plugin framework URL (module path or approuter route).
 2. Register bootstrap plugin `sap.dfa.help.utils.adapters.fiori` as a RendererExtensions plugin.
 3. Set `enableHelp: true` on the Fiori2 renderer.
@@ -216,6 +226,8 @@ Query strings are **percent-encoded JSON** (not `key=value` pairs).
 - `auth: inherit` (default) — protect routes via approuter/XSUAA in production
 
 ## Development
+
+From source (contributors). Consumers should `npm install cap-companion` instead.
 
 ```sh
 git clone https://github.com/sleibach/cap-companion.git
@@ -261,7 +273,8 @@ CAP_COMPANION_FRAMEWORK_PATH=/path/to/sap/dfa/help npm run test:browser --worksp
 | 404 context          | Project `id` in YAML matches `.context` query                                           |
 | Help4 fails to load  | Put `modulePaths["sap.dfa.help"]` in `fioriSandboxConfig` (not only launchpad.html — UI5 1.151 overwrites the inline config). Confirm Help4.js is requested from `/$companion/framework`, not ui5.sap.com. |
 | Incomplete framework | Full runtime needs `wpb/i18n`, `wpb/files`, themes — run `npm run prepare:framework --workspace=test/bookshop` or point `CAP_COMPANION_FRAMEWORK_PATH` at a licensed tree |
-| Auth errors          | Approuter must allow `/$companion/**` for authenticated users                           |
+| Auth errors          | Standalone approuter must allow `/$companion/**` for authenticated users                |
+| No help in Work Zone | Managed approuter cannot route `/$companion/**` to CAP — use standalone deployment      |
 
 ## Tested matrix
 
